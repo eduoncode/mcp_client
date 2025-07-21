@@ -36,7 +36,7 @@ export class AppController {
   @HttpCode(200)
   async getTools(): Promise<object> {
     this.logger.info(`[AppController] Listing MCP tools`);
-    
+
     try {
       const tools = await this.mcpClient.getTools();
       return { tools };
@@ -54,7 +54,7 @@ export class AppController {
     const { title, description } = body;
 
     this.logger.info(`[AppController] Creating test task: %s`, title);
-    
+
     try {
       const result = await this.mcpClient.callTool('create_task', {
         title,
